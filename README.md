@@ -15,45 +15,31 @@ Rscript -e 'renv::restore()'      # R packages (the project's .Rprofile activate
 
 ## Reproducing the results
 
-The repo ships the scored, matched data, so the paper's tables and figures reproduce without Reddit access or a GPU:
+The repo ships the scored, matched data, so the paper's results reproduce without Reddit access or a GPU:
 
 | Step | Produces |
 |---|---|
 | `Rscript scripts/analysis/fit_models.R` (about an hour) | the mixed-effects models: result CSVs in `outputs/results/`, regression tables in `outputs/tables/` |
-| `notebooks/03_analyze.ipynb` | the results figures and tables (`outputs/figures/`, `outputs/tables/`) |
-| `notebooks/04_summarize_dataset.ipynb` | the dataset statistics (per-subreddit counts, `outputs/figures/dataset_counts_distributions.pdf`) |
-| `notebooks/validation/02`–`04` | annotator agreement, model–human agreement (including GPT-5.5 and AutoIC), event-centricity agreement |
+| `notebooks/03_analyze.ipynb` | the results figures and tables |
+| `notebooks/04_summarize_dataset.ipynb` | the dataset statistics |
 
 `outputs/` already holds the results, so the notebooks also run without refitting. `scripts/analysis/README.md`
 describes the models and result files.
 
 ## Rebuilding the data from scratch
 
-This needs about 100 GPU hours (NVIDIA A6000) and:
+This needs about 100 GPU hours and:
 
 - The per-subreddit Reddit dumps from [Academic Torrents](https://academictorrents.com/details/3e3f64dee22dc304cdd2546254ca1f8e8ae542b4),
-  as `<subreddit>_comments.zst` and `<subreddit>_submissions.zst` in `../torrent-downloads/reddit/subreddits24/`
-  (`TORRENT_DOWNLOAD_DIR` in `src/constants.py`). When files are missing, the loader tries to queue them in a
-  running Transmission client (`TORRENT_ID` in `src/constants.py`).
+  in `../torrent-downloads/reddit/subreddits24/` (`TORRENT_DOWNLOAD_DIR` in `src/constants.py`).
 - The [subreddit rules table](https://github.com/sTechLab/AIRules/blob/main/rules_subreddit_set/README.md) at
   `data/subreddit_metadata/rules_subreddit_set.csv`.
 - SocialStoryFrames: `git clone https://github.com/joel-mire/social-story-frames submodules/social-story-frames`.
-- Access to `meta-llama/Llama-3.1-8B-Instruct` on Hugging Face (gated).
-- A Perspective API key in `USER_GCLOUD_API_KEY` (the PersonalStory measure), and an OpenAI key in
-  `OPENAI_API_KEY` (only for the GPT-5.5 comparison).
+- Access to `meta-llama/Llama-3.1-8B-Instruct` on Hugging Face, and a Perspective API key in `USER_GCLOUD_API_KEY`.
 
-Then:
+Then run `uv run python scripts/build_datasets.py t2` and `notebooks/02_preprocess.ipynb` before the steps above.
 
-```bash
-uv run python scripts/build_datasets.py t2           # the main sample (replays data/sampling/t2_parent_ids.csv) and its scores
-uv run python scripts/build_datasets.py validation   # the annotation sample, with GPT-5.5 scores
-```
-
-and run `notebooks/02_preprocess.ipynb` (aggregation, filtering and matching) before the steps above.
-`notebooks/01_select_subreddits.ipynb` documents how the 48 subreddits were chosen; `config.yaml` already lists them.
-
-The LLM measures were scored at temperature 1.0 without a fixed seed, so re-scoring won't reproduce the shipped
-scores exactly. The code loads each model's latest revision; the paper used these:
+The paper used these model revisions:
 
 | Model | Used for | Revision |
 |---|---|---|
@@ -73,8 +59,7 @@ scores exactly. The code loads each model's latest revision; the paper used thes
 
 `data/` holds Reddit post and comment IDs, subreddits and model scores, but no Reddit text or usernames; the IDs
 let you recover the text from the dumps. `data/features/processed/` has the scored parents and the matched pairs,
-`data/features/raw/validation.parquet` the scores for the annotation sample, `data/annotation/` the human
-annotations, and `data/sampling/` the sampled parent IDs.
+and `data/sampling/` the sampled parent IDs.
 
 ## License
 
