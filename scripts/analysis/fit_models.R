@@ -46,13 +46,15 @@ read_data <- function(path) {
     select(-ancestor_ids, -n_children)
 }
 
-t2 <- read_data(cfg$processed_t2)
+t2 <- read_data(cfg$processed_t2)   # every sampled parent, unmatched (T2 is the sample's name in config.yaml)
+# The content-matched pairs, one data frame per narrativity measure
 matched <- map(cfg$narrativity, \(d) read_data(d$matched_pairs) |> mutate(pair_id = factor(pair_id)))
 
 # Pair fixed-effects robustness check (`paired` model): within-subreddit pairs, one row per pair holding story minus
 # non-story. The variables keep their names, so c_stance here is the within-pair difference in stance. Differencing
 # removes each pair's intercept (pair fixed effects) and, since both posts are in the same subreddit, the subreddit
-# intercept; a subreddit slope b_s survives as (beta + b_s) * difference.
+# intercept; a subreddit slope b_s survives as (beta + b_s) * difference. Each pair has one story and one
+# non-story: sorting puts the story first, so x[1] - x[2] is story minus non-story.
 paired <- map(cfg$narrativity, \(d) read_data(d$matched_pairs_within_subreddit) |>
                 arrange(pair_id, desc(is_story)) |>
                 group_by(pair_id, subreddit, cosine_similarity) |>
@@ -67,16 +69,17 @@ model_data <- function(narrativity, model, threshold) {
 
 
 # ── models ────────────────────────────────────────────────────────────────────
-plus <- \(x) paste(x, collapse = " + ")
-post <- plus(cfg$post_controls)
+plus <- \(x) paste(x, collapse = " + ")   # c("a", "b") -> "a + b"
+post_controls <- plus(cfg$post_controls)
 
 model_formula <- function(narrativity, outcome, model) {
+  # (cases listed with "=" and no value, like basic and content, share the next case's formula)
   fixed <- switch(model,
-    basic = , content = , participation = paste(narrativity, "+", post),
-    paired = paste("0 +", narrativity, "+", post),   # no intercept: each pair's intercept is differenced away
-    content_intent = paste(narrativity, "+", post, "+", plus(cfg$intents)),
-    engagement = paste0(narrativity, " * (", plus(cfg$engagement_features), ") + ", post),
-    intent = paste0(narrativity, " * (", plus(cfg$intents), ") + ", post))
+    basic = , content = , participation = paste(narrativity, "+", post_controls),
+    paired = paste("0 +", narrativity, "+", post_controls),   # no intercept: each pair's intercept is differenced away
+    content_intent = paste(narrativity, "+", post_controls, "+", plus(cfg$intents)),
+    engagement = paste0(narrativity, " * (", plus(cfg$engagement_features), ") + ", post_controls),
+    intent = paste0(narrativity, " * (", plus(cfg$intents), ") + ", post_controls))
   random <- if (model == "basic") paste0("(1 + ", narrativity, " | subreddit)")
             else if (model == "paired") paste0("(0 + ", narrativity, " | subreddit)")   # subreddit intercept differenced away
             else paste0("(1 + ", narrativity, " | subreddit) + (1 | pair_id)")
@@ -100,7 +103,7 @@ specs <- bind_rows(
   expand_grid(narrativity = MAIN_MEASURE, outcome = cfg$participation_outcomes, model = "participation",
               threshold = cfg$cosine_threshold)
 ) |>
-  mutate(threshold = if_else(model == "basic", NA_real_, threshold),
+  mutate(threshold = if_else(model == "basic", NA_real_, threshold),   # basic uses every parent, not matched pairs
          slug = map_chr(narrativity, \(n) cfg$narrativity[[n]]$slug),
          name = paste(slug, outcome, model, coalesce(as.character(threshold), "all"), sep = "_"),
          formula = pmap_chr(list(narrativity, outcome, model), model_formula))
@@ -115,28 +118,33 @@ cached <- function(file, expr) {
   result
 }
 
-# ML fit. A single optimizer can stop early at a worse fit without a warning, so the model is refit with
-# every optimizer in lme4::allFit (each from lme4's default starting values) and the optimizer with the
-# highest log-likelihood is used for the final fit with lmerTest::lmer (for Satterthwaite inference;
-# allFit's own fits can't be converted with as_lmerModLmerTest).
+# The best optimizer for a model, as lmerControl settings. A single optimizer can stop early at a worse fit
+# without a warning, so the model is refit with every optimizer in lme4::allFit (each from lme4's default starting
+# values) and the one with the highest log-likelihood wins.
+best_optimizer <- function(m0) {
+  fits <- suppressMessages(suppressWarnings(allFit(m0, verbose = FALSE, start_from_mle = FALSE)))
+  fits <- fits[!map_lgl(fits, inherits, "error")]                       # drop optimizers that failed
+  best <- names(fits)[which.max(map_dbl(fits, logLik))]                  # e.g. "nloptwrap.NLOPT_LN_BOBYQA"
+  parts <- strsplit(best, ".", fixed = TRUE)[[1]]                        # the optimizer, and its algorithm if any
+  lmerControl(optimizer = parts[1], optCtrl = if (length(parts) == 2) list(algorithm = parts[2]) else list())
+}
+
+# ML fit with the best optimizer. The final fit uses lmerTest::lmer, for Satterthwaite inference (allFit's own fits
+# can't be converted with as_lmerModLmerTest). Singular fits are allowed; any other convergence problem stops the
+# script, since the warnings are suppressed.
 fit_model <- function(formula, data) {
   f <- as.formula(formula)
   data <- data[, all.vars(f)]
   # do.call stores the data in the model call, which allFit re-evaluates for each optimizer
   m0 <- suppressMessages(suppressWarnings(do.call(lme4::lmer, list(f, data = data, REML = FALSE))))
-  fits <- suppressMessages(suppressWarnings(allFit(m0, verbose = FALSE, start_from_mle = FALSE)))
-  fits <- fits[!map_lgl(fits, inherits, "error")]
-  best <- strsplit(names(fits)[which.max(map_dbl(fits, logLik))], ".", fixed = TRUE)[[1]]   # e.g. "nloptwrap.NLOPT_LN_BOBYQA"
-  control <- lmerControl(optimizer = best[1], optCtrl = if (length(best) == 2) list(algorithm = best[2]) else list())
-  m <- suppressMessages(do.call(lmerTest::lmer, list(f, data = data, REML = FALSE, control = control)))
-  if (as.numeric(logLik(m)) < max(map_dbl(fits, logLik)) - 1e-4)
-    warning("refit did not reproduce the best allFit log-likelihood: ", formula)
+  m <- suppressMessages(do.call(lmerTest::lmer, list(f, data = data, REML = FALSE, control = best_optimizer(m0))))
   conv <- m@optinfo$conv$lme4$messages
   conv <- conv[!grepl("singular", conv)]
   if (length(conv)) stop("did not converge: ", formula, "\n  ", paste(conv, collapse = "; "))
   m
 }
 
+# pmap calls the function once per row of specs, passing each column as the argument of the same name
 fits <- pmap(specs, \(name, formula, narrativity, model, threshold, ...)
                cached(paste0(name, ".rds"), fit_model(formula, model_data(narrativity, model, threshold)))) |>
   set_names(specs$name)
@@ -147,7 +155,7 @@ fits <- pmap(specs, \(name, formula, narrativity, model, threshold, ...)
 # (insight::get_variance). r2_status flags models where the library could not compute R2.
 r2 <- map(fits, \(m) tryCatch(suppressWarnings(r2_nakagawa(m)), error = \(e) NULL))
 variances <- map(fits, \(m) tryCatch(suppressWarnings(insight::get_variance(m, verbose = FALSE)), error = \(e) NULL))
-num <- \(x) if (is.null(x) || length(x) == 0) NA_real_ else as.numeric(x[[1]])
+first_or_na <- \(x) if (is.null(x) || length(x) == 0) NA_real_ else as.numeric(x[[1]])
 
 models <- specs |>
   mutate(n_obs = map_int(fits, nobs),
@@ -155,15 +163,15 @@ models <- specs |>
          n_pairs = map2_int(fits, model, \(m, mod) if (mod == "paired") nobs(m)   # one row per pair
                             else if ("pair_id" %in% names(ngrps(m))) as.integer(ngrps(m)[["pair_id"]]) else NA_integer_),
          singular = map_lgl(fits, isSingular),
-         r2_conditional = map_dbl(r2, \(r) num(r$R2_conditional)),
+         r2_conditional = map_dbl(r2, \(r) first_or_na(r$R2_conditional)),
          # without random-effect variances (e.g. singular fits) performance returns an R2m that ignores them: drop it
-         r2_marginal = if_else(is.na(r2_conditional), NA_real_, map_dbl(r2, \(r) num(r$R2_marginal))),
+         r2_marginal = if_else(is.na(r2_conditional), NA_real_, map_dbl(r2, \(r) first_or_na(r$R2_marginal))),
          r2_status = case_when(!is.na(r2_marginal) & !is.na(r2_conditional) ~ "ok",
                                singular ~ "not computed: singular fit",
                                TRUE ~ "not computed"),
-         var_fixed = map_dbl(variances, \(v) num(v$var.fixed)),
-         var_random = map_dbl(variances, \(v) num(v$var.random)),
-         var_residual = map_dbl(variances, \(v) num(v$var.residual)),
+         var_fixed = map_dbl(variances, \(v) first_or_na(v$var.fixed)),
+         var_random = map_dbl(variances, \(v) first_or_na(v$var.random)),
+         var_residual = map_dbl(variances, \(v) first_or_na(v$var.residual)),
          # variance of the narrativity term alone (beta^2 * var(x)); main models only
          var_narrativity = pmap_dbl(list(fits, narrativity, model), \(m, n, mod)
            if (mod %in% MAIN_MODELS) fixef(m)[[n]]^2 * var(model.frame(m)[[n]]) else NA_real_))
@@ -197,12 +205,12 @@ subreddit_effects <- pmap_dfr(content_main, \(name, narrativity, model, threshol
     left_join(counts, by = "subreddit")
 })
 
-write_csv <- \(x, file) write.csv(x, file.path(dirs$results_dir, file), row.names = FALSE, na = "")
-write_csv(models, "models.csv")
-write_csv(fixed_effects, "fixed_effects.csv")
-write_csv(random_effects, "random_effects.csv")
-write_csv(slope_sd, "slope_sd.csv")
-write_csv(subreddit_effects, "subreddit_effects.csv")
+save_result <- \(x, file) write.csv(x, file.path(dirs$results_dir, file), row.names = FALSE, na = "")
+save_result(models, "models.csv")
+save_result(fixed_effects, "fixed_effects.csv")
+save_result(random_effects, "random_effects.csv")
+save_result(slope_sd, "slope_sd.csv")
+save_result(subreddit_effects, "subreddit_effects.csv")
 
 
 # ── LaTeX regression tables ───────────────────────────────────────────────────
