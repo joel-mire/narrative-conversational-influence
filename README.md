@@ -65,9 +65,6 @@ scores exactly. The code loads each model's latest revision; the paper used thes
 | `sara-nabhani/ARGUS-Story` | ArgusStory | `61cea0c34cc186536d5992edbaa1615c8b2bd6a7` |
 | `sara-nabhani/ARGUS-Suspense` | suspense | `8830180edcacbda64fe0732cb9418ec392d917a7` |
 | `sara-nabhani/ARGUS-Curiosity` | curiosity | `556b2422d75dfa5ada11a4a62e39cd3cf295f33d` |
-| `sara-nabhani/ARGUS-Agency` | (computed, not in the paper) | `3978809f83e623f56a88c7ea58040b3375c426d8` |
-| `sara-nabhani/ARGUS-Event-Sequencing` | (computed, not in the paper) | `45457422feb5bf9eba8e6288b423cba83a8e4fe5` |
-| `sara-nabhani/ARGUS-Surprise` | (computed, not in the paper) | `9e73048e35c1c68cda49e8c45a47540896f09f3c` |
 | `meta-llama/Llama-3.1-8B-Instruct` | SSF base model | `0e9e39f249a16976918f6564b8830bc894c89659` |
 | `joelmire/llama3.1-8b-it-ssf-generator` | SSF generator (LoRA) | `8346e82fb142c8a37f28fd1273d2331f1e4ed91b` |
 | `joelmire/llama3.1-8b-it-ssf-classifier` | SSF intent classifier (LoRA) | `b12d8bb54b73657b321fd9a481e68b442e6867d3` |
@@ -85,12 +82,4 @@ Code: MIT (`LICENSE`). Data (`data/`): CC BY-NC 4.0 (`data/LICENSE.md`).
 
 ## Citation
 
-```bibtex
-@inproceedings{mire2027stories,
-  title     = {How Do Stories Influence Online Conversations?},
-  author    = {Mire, Joel and Wu, Sophie and Halevy, Karina H. and Shen, Jocelyn J. and Antoniak, Maria and
-               Wilson, Steven R. and Piper, Andrew and Sap, Maarten},
-  booktitle = {Proceedings of the International AAAI Conference on Web and Social Media (ICWSM)},
-  year      = {2027}
-}
-```
+Coming soon.
