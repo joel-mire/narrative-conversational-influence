@@ -5,7 +5,7 @@ PROJECT_ROOT_PATH = Path(__file__).parent.parent
 CONFIG_PATH = PROJECT_ROOT_PATH / "config.yaml"
 DATA_DIR = PROJECT_ROOT_PATH / "data"
 SUBREDDIT_METADATA_DIR = DATA_DIR / "subreddit_metadata"
-# https://academictorrents.com/details/3e3f64dee22dc304cdd2546254ca1f8e8ae542b4
+# https://academictorrents.com/details/1614740ac8c94505e4ecb9d88be8bed7b6afddd4
 CLEAN_TORRENTED_SUBREDDIT_METADATA_PATH = SUBREDDIT_METADATA_DIR / "clean_metadata.json"
 # https://github.com/sTechLab/AIRules/blob/main/rules_subreddit_set/README.md
 AI_RULES_SUBREDDIT_METADATA_PATH = SUBREDDIT_METADATA_DIR / "rules_subreddit_set.csv"

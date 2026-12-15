@@ -30,7 +30,7 @@ describes the models and result files.
 
 This needs about 100 GPU hours and:
 
-- The per-subreddit Reddit dumps from [Academic Torrents](https://academictorrents.com/details/3e3f64dee22dc304cdd2546254ca1f8e8ae542b4),
+- The per-subreddit Reddit dumps from [Academic Torrents](https://academictorrents.com/details/1614740ac8c94505e4ecb9d88be8bed7b6afddd4),
   in `../torrent-downloads/reddit/subreddits24/` (`TORRENT_DOWNLOAD_DIR` in `src/constants.py`).
 - The [subreddit rules table](https://github.com/sTechLab/AIRules/blob/main/rules_subreddit_set/README.md) at
   `data/subreddit_metadata/rules_subreddit_set.csv`.
