@@ -1,0 +1,11 @@
+**Parent Utterance:**
+{parent_text}
+
+**Child Utterance:**
+{child_text}
+
+# Task
+Rate the integrative complexity of the *child utterance*.
+
+# Output Instructions
+Return only a single integer between one and seven, enclosed in square brackets. Do not include any other text, words, explanations, punctuation, or formatting. The entire response must consist solely of the bracketed number (e.g., [RATING]).

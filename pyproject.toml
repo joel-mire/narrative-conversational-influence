@@ -1,0 +1,40 @@
+[project]
+name = "narrative-conversational-influence"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "polars>=0.20.0",
+    "pyarrow>=23.0.1",
+    "torch>=2.0.0",
+    "transformers>=4.30.0",
+    "pyyaml>=6.0",
+    "litellm>=1.81.1",
+    "seaborn>=0.13.2",
+    "google-api-python-client>=2.189.0",
+    "fast-langdetect>=1.0.0",
+    "zstandard>=0.22.0",
+    "orjson>=3.9.0",
+    "joblib>=1.3.0",
+    "scikit-learn>=1.3.0",
+    "pandas>=2.0.0",
+    "matplotlib>=3.7.0",
+    "vllm>=0.16.0",
+    "sentence-transformers>=5.2.3",
+    "accelerate>=1.13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ipython>=8.0",
+    "jupyter>=1.0",
+    "ipywidgets>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["narrative_influence*", "llm*"]

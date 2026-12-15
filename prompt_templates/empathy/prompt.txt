@@ -1,0 +1,13 @@
+**Parent Utterance:**
+{parent_text}
+
+**Child Utterance:**
+{child_text}
+
+# Task
+Rate the affective and cognitive empathy the *child* expresses toward the *parent* speaker.
+
+# Output Instructions
+Return only a single JSON object with exactly two keys, and no other text:
+
+{{"affective": "<present|absent|negated>", "cognitive": "<present|absent|negated>"}}

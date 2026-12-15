@@ -1,0 +1,8 @@
+**Utterance:**
+{parent_text}
+
+# Task
+Rate the event centricity of the utterance above.
+
+# Output Instructions
+Return only a single integer from the set {{1, 2, 3, 4, 5}}, enclosed in square brackets. Do not include any other text, words, explanations, punctuation, or formatting. The entire response must consist solely of the bracketed number (e.g., [RATING]).

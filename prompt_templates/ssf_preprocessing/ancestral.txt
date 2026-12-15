@@ -1,0 +1,3 @@
+Below are {summary_count} social media posts in an ancestral chain (parent-child relationships as you read left to right). Your task is to generate a global summary of the overall chain based on the texts in three sentences or less.
+
+{ancestor_texts}

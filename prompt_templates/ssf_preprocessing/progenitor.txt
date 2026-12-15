@@ -1,0 +1,6 @@
+Your task is to distill the provided context about the top-level post in a subreddit conversation into a succinct 1-sentence summary.
+
+Context:
+- Top-level Post: {progenitor_text}
+
+Write a 1-sentence summary of the provided context. Output just the summary and no other text. Start your response with 'The first post...'.

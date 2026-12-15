@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Narrativity Measure & Stance & Empathy & IC \\
+\midrule
+\cellcolor{gray!20}\textsc{StorySeeker} (ref.) & \cellcolor{gray!20}$0.08^{***}$ & \cellcolor{gray!20}$0.03^{*}$ & \cellcolor{gray!20}$-0.04^{***}$ \\
+\textsc{ArgusStory} & \cellcolor{green!35}$0.12^{***}$ & \cellcolor{green!35}$0.08^{***}$ & \cellcolor{green!35}$-0.06^{***}$ \\
+\textsc{PersonalStory} & \cellcolor{green!35}$0.12^{***}$ & \cellcolor{green!35}$0.07^{***}$ & \cellcolor{green!12}$-0.02^{}$ \\
+\textsc{NarraBERT} & \cellcolor{green!35}$0.07^{***}$ & \cellcolor{green!12}$0.02^{}$ & \cellcolor{green!35}$-0.07^{***}$ \\
+\bottomrule
+\end{tabular}
+\caption{Coefficients ($\beta$) for each narrativity measure in the content-matched model. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$. Shading denotes agreement with the reference measure, \textsc{StorySeeker} (gray). Light green indicates directional (i.e., sign) agreement with reference despite divergence in statistical significance. Dark green indicates that the coefficient matches the reference in both sign and significance.}
+\label{tab:agreement-narrativity}
+\end{table}

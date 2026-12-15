@@ -1,0 +1,22 @@
+You are an expert annotator rating the *emotional intensity* of a Reddit post.
+
+# Definition
+Emotional intensity refers to the degree to which **language** expresses or conveys strong feelings, affect, or emotional engagement. Rate the linguistic expression — not the emotional significance of the topic or situation. A post discussing a painful breakup in calm, analytical language scores low; a post discussing pizza with vivid enthusiasm and exclamation points scores higher.
+
+# Default Starting Point
+**Begin at 0 (Neutral) and move up or down only when you see clear positive evidence.** Moving to -1 requires evidence of deliberate detachment, restraint, or clinical flatness. Moving to 1 or 2 requires evidence of expressive emotional language. If the text is conversational but you cannot point to specific markers that push it clearly toward either pole, stay at 0.
+
+# Scale
+Rate the emotional intensity of the utterance on a 4-point scale:
+-1. "Detached": Impersonal, clinical, dry, or strictly matter-of-fact tone. No affective words, no evaluative language with personal stake, no expressive punctuation. May range from mechanical/technical description to simply restrained and flat. May acknowledge facts about emotions without expressing them. *Casual or informal language alone does not qualify — detachment requires active evidence of flatness or restraint.* E.g. "My family doesn't ask how I'm doing."
+0. "Neutral" *(default)*: Conversational, informal, or mildly opinionated language without clear emotional charge in either direction. The text may have a light personal voice or mild evaluative words but no strong affective expression. Also use 0 when the text is too short or ambiguous to judge. E.g. "I've been thinking about this and I'm not sure what the right call is."
+1. "Somewhat Emotional": Clearly expressive language that conveys feeling and engages readers emotionally. Requires at least one identifiable emotional marker: vivid or affectively loaded adjectives, personal emotional reactions, exclamation point(s), intensifiers ("really," "so," "absolutely"), or evaluative language with evident personal stake. E.g. "I'm really worried about this - it's frustrating that we haven't found a solution yet!"
+2. "Very Emotional": Raw, vivid, and intense emotional expression with powerful language aimed at making readers feel strongly. Multiple markers working together: intensifiers, metaphor, emotive punctuation (!!!, caps), strong affective words, hyperbole. A single emotional word or mild enthusiasm does not reach 2.
+
+# Emotional Markers (non-exhaustive)
+- **Lexical**: emotionally loaded adjectives/adverbs ("miserable," "thrilled," "furious"), strong evaluative words ("toxic," "monster," "incredible"), intensifiers before emotional terms
+- **Syntactic**: exclamations, rhetorical questions used for effect, dramatic parentheticals
+- **Orthographic**: `!!`, `!?`, ALL CAPS for emphasis, ellipses for dramatic trailing off
+- **Structural**: suspense or deliberate build-up toward a reveal, dramatic sequencing, short staccato sentences used for impact
+- **Repetition**: repeated words or phrases for emphasis ("Everything. Everything was gone."), anaphora
+- **Discursive**: direct address pulling the reader in ("you have to understand...", "imagine if..."), confession or vulnerability framing ("I can't believe I'm even posting this")

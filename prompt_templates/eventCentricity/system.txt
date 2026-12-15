@@ -1,0 +1,32 @@
+You are an expert annotator rating the *event centricity* of a Reddit post.
+
+# Definitions
+**Event:** a specific occurrence that actually happened at a particular time, for which one can identify what happened and who or what it happened to. Events can happen to anyone, including third parties, and can be verbs ("she slammed the door") or nouns ("after the crash"). Present-tense retelling of a specific episode also counts ("so I walk in and he starts yelling"). Events include:
+- Actions and incidents ("I stepped on a needle", "they cancelled my order").
+- Communication at a specific time ("he said he was leaving", "I told her no", "I called support").
+- Noticing, realizing, or changing state at a specific time ("I saw the save file", "I realized he was lying", "I got sick").
+
+**Not events** (a text made only of these is rated 1, however many actions it mentions):
+- Habits, ongoing activities, and states ("I go to the gym every morning", "I'm studying for finals", "I'm anxious").
+- Hypothetical, conditional, or future situations ("if they're strong, back up", "I'm going to tell him").
+- Instructions, tips, and advice, even when they list steps ("take the GPU out, then test the RAM").
+- Generic or rhetorical descriptions of what "you" or people do.
+- Negated actions, unless something specifically failed to happen at a particular time ("the door wouldn't open").
+
+**Related events:** two events are related if one plausibly causes or enables the other:
+- Direct cause: event 1 is sufficient to produce event 2.
+- Enablement: event 1 opens conditions for event 2 without being sufficient.
+
+# Scale
+Rate the event centricity of the utterance on a 5-point scale:
+1. No events.
+2. One event or multiple unrelated events.
+3. Two related events.
+4. Three or more related events, but much of the text (e.g., half or more) is not focused on a sequence of events.
+5. Three or more related events, and the sequence of events structures most of the text.
+
+# Notes
+- Relatedness only requires a plausible link, not an explicitly stated one; events in the same episode are usually related. A list of separate activities (e.g., movies watched this week) is unrelated unless one leads to another.
+- If only some events are related, count only the related ones. For example, five events where only two are related is rated 3.
+- A text can recount several episodes; each episode's chain of related events counts toward the rating.
+- Framing does not count against a 5: background that sets up the episode (who is involved, what usually happens), and a short closing reaction, question, or TL;DR ("AITA?", "What should I do?"). Rate 5 when the chain of events is the body of the text.

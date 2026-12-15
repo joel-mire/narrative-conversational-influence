@@ -1,0 +1,50 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={* p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{31}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.08em},
+hline{34}={1-4}{solid, black, 0.08em},
+column{2-4}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& c\_stance & c\_empathy & c\_integrativeComplexity \\
+(Intercept) & -0.080* & 0.107*** & 0.005 \\
+& [-0.149, -0.010] & [0.048, 0.166] & [-0.059, 0.068] \\
+p\_storyseekerProb & 0.095*** & 0.026* & -0.043*** \\
+& [0.079, 0.111] & [0.003, 0.049] & [-0.062, -0.024] \\
+p\_emotional\_intensity & 0.045*** & 0.032*** & -0.022** \\
+& [0.030, 0.060] & [0.015, 0.049] & [-0.036, -0.007] \\
+p\_argusSuspense & -0.101*** & -0.051*** & -0.003 \\
+& [-0.126, -0.076] & [-0.080, -0.021] & [-0.027, 0.022] \\
+p\_argusCuriosity & -0.034* & 0.007 & 0.069*** \\
+& [-0.060, -0.007] & [-0.024, 0.038] & [0.043, 0.095] \\
+p\_subjectivity & 0.006 & 0.049*** & 0.009 \\
+& [-0.010, 0.022] & [0.031, 0.067] & [-0.006, 0.024] \\
+p\_length & 0.098*** & 0.068*** & -0.001 \\
+& [0.073, 0.123] & [0.039, 0.096] & [-0.025, 0.023] \\
+p\_is\_submission & 0.162*** & -0.134*** & -0.039* \\
+& [0.130, 0.194] & [-0.172, -0.097] & [-0.070, -0.008] \\
+p\_storyseekerProb × p\_emotional\_intensity & 0.011 & 0.022** & -0.004 \\
+& [-0.002, 0.024] & [0.007, 0.037] & [-0.016, 0.009] \\
+p\_storyseekerProb × p\_argusSuspense & 0.022* & -0.030* & -0.020 \\
+& [0.002, 0.043] & [-0.054, -0.006] & [-0.040, 0.000] \\
+p\_storyseekerProb × p\_argusCuriosity & -0.010 & 0.024 & 0.025* \\
+& [-0.031, 0.011] & [-0.001, 0.049] & [0.004, 0.046] \\
+p\_storyseekerProb × p\_subjectivity & -0.010 & -0.006 & -0.014* \\
+& [-0.024, 0.004] & [-0.022, 0.010] & [-0.028, -0.001] \\
+SD (Intercept pair\_id) & 0.134 & 0.212 & 0.117 \\
+SD (Intercept subreddit) & 0.219 & 0.176 & 0.198 \\
+SD (p\_storyseekerProb subreddit) & 0.020 & 0.045 & 0.037 \\
+Cor (Intercept\textasciitilde{}p\_storyseekerProb subreddit) & -0.720 & -0.104 & -0.123 \\
+SD (Observations) & 0.982 & 1.128 & 0.948 \\
+Num.Obs. & 25458 & 25458 & 25458 \\
+R2 Marg. & 0.030 & 0.008 & 0.006 \\
+R2 Cond. &  & 0.065 & 0.062 \\
+\end{talltblr}
+\end{table}

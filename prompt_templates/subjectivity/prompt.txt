@@ -1,0 +1,8 @@
+**Utterance:**
+{parent_text}
+
+# Task
+Rate the subjectivity of the utterance above.
+
+# Output Instructions
+Return only a single integer from the set {{-1, 0, 1, 2}}, enclosed in square brackets. Do not include any other text, words, explanations, punctuation, or formatting. The entire response must consist solely of the bracketed number (e.g., [RATING]).

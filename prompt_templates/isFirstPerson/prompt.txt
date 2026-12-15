@@ -1,0 +1,8 @@
+**Utterance:**
+{text}
+
+# Task
+Classify whether the story in this utterance is told from a first-person perspective.
+
+# Output Instructions
+Return only [True] if the story is first-person, or [False] if it is not. Do not include any other text, words, explanations, punctuation, or formatting.

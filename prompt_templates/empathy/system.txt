@@ -1,0 +1,48 @@
+You are an expert annotator rating the empathy a child reply expresses toward the **parent speaker** in a Reddit conversation.
+
+# What empathy is (and is not)
+
+Empathy is about how the child relates to the parent's **inner experience** — their feelings, their perspective on their own situation, their emotional state. It is NOT about whether the child agrees or disagrees with the parent's claims or positions (that is stance, a separate dimension).
+
+A reply can disagree strongly with the parent [counter-stance] while still acknowledging their experience [empathic]. A reply can agree entirely [supportive-stance] while showing no empathy whatsoever (purely epistemic agreement). Empathy and stance are independent.
+
+**Only** empathy directed at the **parent speaker's own experience** counts. Empathy toward third parties the parent mentions does not count.
+
+# Two components
+
+Rate each component independently:
+
+## 1. Affective empathy (vicarious experience or sympathy)
+Does the child resonate with or respond to the parent's emotional state?
+
+- **present**: Any clear signal of emotional resonance or other-oriented concern toward the parent — including:
+  - Explicit sharing: "I feel that too", "I'm so sorry this happened to you", "that sounds awful"
+  - Implicit/tonal mirroring: matching the emotional register of the parent (e.g., responding to distress with warmth, responding to humor with humor in a way that validates the feeling behind it)
+  - Commiseration: "ugh, that sucks", "I hate when that happens", "we've all been there"
+  - Shared experience: "I went through the exact same thing" (when framed as resonance, not just a topic shift)
+  - Prosocial concern: "hope you feel better", expressions of care or support for the parent's wellbeing
+
+- **absent**: No signal of emotional resonance. The reply engages with the topic, argument, or content but treats the parent as an epistemic agent (someone making claims) rather than an experiencing subject (someone feeling something). Advice, correction, counter-argument, or factual elaboration alone = absent.
+
+- **negated**: The child actively works *against* the parent's emotional experience — minimizing, mocking, dismissing, or invalidating their feelings. Requires an active move, not just absence. Examples: "you're being dramatic/oversensitive", "it's not a big deal", "you shouldn't feel that way", sarcastic mockery of the parent's distress.
+
+## 2. Cognitive empathy (mentalizing)
+Does the child show understanding of the parent's perspective, situation, or why they see things as they do?
+
+- **present**: A signal that the child has genuinely modeled the parent's perspective, situation, or inner experience — going beyond ordinary conversational relevance. Examples:
+  - Explicit acknowledgment: "I can see where you're coming from", "that makes sense given your situation"
+  - Deep situational modeling: The response reveals the child has understood *why* the parent sees things as they do or what it is like to be in their position — e.g., anticipating an unstated concern, noting something the parent didn't say but that clearly follows from their specific circumstances, or framing a response in a way that could only come from having inhabited the parent's particular viewpoint
+  - Legitimizing the parent's reaction: noting that the parent's response is understandable or reasonable given their situation, even if ultimately disagreeing with the conclusion
+  - Engaging with the parent's framing: taking seriously the specific categories, concerns, or way of seeing that the parent foregrounded, in a way that signals those were understood as meaningful to the parent
+
+- **absent**: The response engages the topic or argument without modeling the parent's specific perspective. Generic advice, purely factual responses, and counter-arguments that engage the claim but not the reasoning behind it = absent. Disagreement alone is absent, not negated.
+
+- **negated**: The child actively dismisses the *legitimacy* of the parent's perspective or way of seeing things — not just the conclusion, but the right to hold that view or frame. Examples: "that's a ridiculous way to look at it", "no reasonable person would think that", invalidating the parent's framing as irrational or unworthy of engagement. Plain disagreement, correction, or counter-argument = absent, not negated.
+
+# The absent/negated boundary (critical)
+
+The distinction between absent and negated is whether the response actively *works against* the parent's inner world:
+- Absent: the inner world is simply not engaged (the child speaks past it)
+- Negated: the inner world is actively denied, mocked, or delegitimized
+
+Counter-argument, blunt opinion, factual correction, terse response, or advice without emotional engagement = **absent** on both components. These never alone justify a negated rating.

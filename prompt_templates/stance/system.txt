@@ -1,0 +1,14 @@
+Your task is to classify the stance that one utterance takes relative to its parent utterance in a conversation. A stance indicates the relationship between the positions, opinions, or claims expressed in the two utterances.
+
+There are three possible stance categories:
+
+- **support**: The child utterance agrees with, reinforces, or explicitly extends the parent's position, opinion, or claim along the same line of argument. This includes providing additional supporting evidence, elaborating on the same point, or expressing agreement. Note: merely engaging with the topic, answering a question, or adding a separate perspective that doesn't endorse the parent's specific claim does not count as support.
+
+- **counter**: The child utterance disagrees with, challenges, or resists the parent's position, opinion, or claim. This includes contradicting, refuting, complicating, or presenting an opposing viewpoint — as well as personal exceptions or qualifications that push against the parent's main claim, even when not framed as explicit disagreement.
+
+- **neutral**: Use this category when:
+  (a) The parent utterance doesn't express a clear position, opinion, or claim that could be supported or opposed. This includes questions, requests for help, and factual descriptions without an evaluative stance — when no position is expressed, the child's response is neutral regardless of how substantive or engaged it is, OR
+  (b) The child utterance doesn't engage with the parent's stance at all (e.g., purely social responses like "thanks" or topic changes), OR
+  (c) The child utterance acknowledges the parent without taking a clear supportive or opposing stance (e.g., asking clarifying questions, providing tangential information, or making observations that don't clearly align with or against the parent's position).
+
+When a child utterance is sarcastic or ironic, classify based on the inferred intent, not the surface sentiment.

@@ -1,0 +1,46 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={* p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{27}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.08em},
+hline{30}={1-4}{solid, black, 0.08em},
+column{2-4}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& basic & content & content\_intent \\
+(Intercept) & -0.148*** & -0.068 & -0.039 \\
+& [-0.223, -0.073] & [-0.142, 0.005] & [-0.116, 0.037] \\
+p\_storyseekerProb & 0.104*** & 0.082*** & 0.060*** \\
+& [0.089, 0.119] & [0.066, 0.098] & [0.045, 0.076] \\
+p\_length & -0.008 & 0.019* & 0.025*** \\
+& [-0.015, 0.000] & [0.004, 0.034] & [0.010, 0.040] \\
+p\_is\_submission & 0.208*** & 0.174*** & 0.130*** \\
+& [0.192, 0.224] & [0.142, 0.206] & [0.096, 0.164] \\
+p\_overall\_goal\_affirm\_identity\_self\_bin &  &  & 0.027 \\
+&  &  & [-0.006, 0.059] \\
+p\_overall\_goal\_persuade\_debate\_bin &  &  & -0.196*** \\
+&  &  & [-0.236, -0.155] \\
+p\_overall\_goal\_provide\_emotional\_support\_bin &  &  & 0.100*** \\
+&  &  & [0.063, 0.137] \\
+p\_overall\_goal\_provide\_experiential\_accounts\_bin &  &  & 0.014 \\
+&  &  & [-0.018, 0.047] \\
+p\_overall\_goal\_provide\_info\_support\_bin &  &  & -0.045* \\
+&  &  & [-0.082, -0.008] \\
+p\_overall\_goal\_request\_emotional\_support\_bin &  &  & 0.081*** \\
+&  &  & [0.042, 0.121] \\
+SD (Intercept subreddit) & 0.254 & 0.233 & 0.209 \\
+SD (p\_storyseekerProb subreddit) & 0.038 & 0.027 & 0.017 \\
+Cor (Intercept\textasciitilde{}p\_storyseekerProb subreddit) & -0.443 & -0.638 & -0.710 \\
+SD (Observations) & 0.992 & 0.983 & 0.981 \\
+SD (Intercept pair\_id) &  & 0.147 & 0.123 \\
+Num.Obs. & 94817 & 25458 & 25458 \\
+R2 Marg. & 0.023 & 0.021 & 0.035 \\
+R2 Cond. & 0.085 & 0.090 &  \\
+\end{talltblr}
+\end{table}

@@ -1,0 +1,58 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={* p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{39}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.08em},
+hline{42}={1-4}{solid, black, 0.08em},
+column{2-4}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& c\_stance & c\_empathy & c\_integrativeComplexity \\
+(Intercept) & -0.053 & 0.112** & 0.009 \\
+& [-0.130, 0.023] & [0.040, 0.184] & [-0.066, 0.084] \\
+p\_storyseekerProb & 0.116*** & 0.052* & -0.005 \\
+& [0.077, 0.155] & [0.004, 0.100] & [-0.045, 0.034] \\
+p\_overall\_goal\_affirm\_identity\_self\_bin & 0.027 & 0.027 & -0.016 \\
+& [-0.009, 0.064] & [-0.015, 0.069] & [-0.051, 0.019] \\
+p\_overall\_goal\_persuade\_debate\_bin & -0.186*** & -0.125*** & 0.117*** \\
+& [-0.227, -0.145] & [-0.173, -0.078] & [0.078, 0.157] \\
+p\_overall\_goal\_provide\_emotional\_support\_bin & 0.117*** & 0.104*** & -0.039* \\
+& [0.077, 0.157] & [0.058, 0.151] & [-0.078, -0.000] \\
+p\_overall\_goal\_provide\_experiential\_accounts\_bin & 0.028 & 0.003 & -0.005 \\
+& [-0.008, 0.064] & [-0.038, 0.045] & [-0.040, 0.029] \\
+p\_overall\_goal\_provide\_info\_support\_bin & -0.031 & 0.005 & -0.048* \\
+& [-0.069, 0.008] & [-0.040, 0.049] & [-0.085, -0.011] \\
+p\_overall\_goal\_request\_emotional\_support\_bin & 0.109*** & 0.152*** & 0.075*** \\
+& [0.066, 0.151] & [0.103, 0.201] & [0.033, 0.116] \\
+p\_length & 0.026*** & 0.058*** & 0.045*** \\
+& [0.011, 0.041] & [0.040, 0.075] & [0.030, 0.059] \\
+p\_is\_submission & 0.127*** & -0.171*** & -0.081*** \\
+& [0.093, 0.161] & [-0.211, -0.131] & [-0.114, -0.048] \\
+p\_storyseekerProb × p\_overall\_goal\_affirm\_identity\_self\_bin & -0.012 & 0.000 & 0.002 \\
+& [-0.043, 0.019] & [-0.036, 0.037] & [-0.028, 0.033] \\
+p\_storyseekerProb × p\_overall\_goal\_persuade\_debate\_bin & 0.012 & 0.045* & -0.050* \\
+& [-0.027, 0.051] & [0.000, 0.091] & [-0.087, -0.012] \\
+p\_storyseekerProb × p\_overall\_goal\_provide\_emotional\_support\_bin & -0.038* & 0.005 & -0.036* \\
+& [-0.073, -0.002] & [-0.036, 0.046] & [-0.070, -0.001] \\
+p\_storyseekerProb × p\_overall\_goal\_provide\_experiential\_accounts\_bin & -0.041** & -0.027 & -0.027 \\
+& [-0.073, -0.010] & [-0.063, 0.010] & [-0.058, 0.003] \\
+p\_storyseekerProb × p\_overall\_goal\_provide\_info\_support\_bin & -0.041* & -0.059** & 0.006 \\
+& [-0.075, -0.006] & [-0.100, -0.019] & [-0.027, 0.040] \\
+p\_storyseekerProb × p\_overall\_goal\_request\_emotional\_support\_bin & -0.065*** & -0.066** & -0.037* \\
+& [-0.102, -0.028] & [-0.110, -0.023] & [-0.073, -0.001] \\
+SD (Intercept pair\_id) & 0.124 & 0.207 & 0.115 \\
+SD (Intercept subreddit) & 0.207 & 0.160 & 0.202 \\
+SD (p\_storyseekerProb subreddit) & 0.021 & 0.048 & 0.040 \\
+Cor (Intercept\textasciitilde{}p\_storyseekerProb subreddit) & -0.476 & 0.176 & -0.138 \\
+SD (Observations) & 0.980 & 1.128 & 0.947 \\
+Num.Obs. & 25458 & 25458 & 25458 \\
+R2 Marg. & 0.034 & 0.011 & 0.007 \\
+R2 Cond. & 0.088 & 0.064 & 0.065 \\
+\end{talltblr}
+\end{table}

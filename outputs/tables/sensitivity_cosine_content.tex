@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{llrccc}
+\toprule
+Narrativity Measure & Match Threshold & Num Pairs & Stance & Empathy & IC \\
+\midrule
+\multirow{4}{*}{\textsc{StorySeeker}} & \cellcolor{gray!20}$\geq 0.60$ (ref.) & \cellcolor{gray!20}12,729 & \cellcolor{gray!20}$0.08^{***}$ & \cellcolor{gray!20}$0.03^{*}$ & \cellcolor{gray!20}$-0.04^{***}$ \\
+ & $\geq 0.55$ & 18,292 & \cellcolor{green!35}$0.08^{***}$ & \cellcolor{green!35}$0.03^{**}$ & \cellcolor{green!35}$-0.04^{***}$ \\
+ & $\geq 0.65$ & 6,845 & \cellcolor{green!35}$0.08^{***}$ & \cellcolor{green!12}$0.01^{}$ & \cellcolor{green!35}$-0.04^{**}$ \\
+ & $\geq 0.70$ & 2,609 & \cellcolor{green!35}$0.07^{***}$ & \cellcolor{green!12}$0.01^{}$ & \cellcolor{green!35}$-0.03^{*}$ \\
+\midrule
+\multirow{4}{*}{\textsc{ArgusStory}} & \cellcolor{gray!20}$\geq 0.60$ (ref.) & \cellcolor{gray!20}12,963 & \cellcolor{gray!20}$0.12^{***}$ & \cellcolor{gray!20}$0.08^{***}$ & \cellcolor{gray!20}$-0.06^{***}$ \\
+ & $\geq 0.55$ & 19,153 & \cellcolor{green!35}$0.11^{***}$ & \cellcolor{green!35}$0.08^{***}$ & \cellcolor{green!35}$-0.06^{***}$ \\
+ & $\geq 0.65$ & 6,771 & \cellcolor{green!35}$0.11^{***}$ & \cellcolor{green!35}$0.07^{***}$ & \cellcolor{green!35}$-0.08^{***}$ \\
+ & $\geq 0.70$ & 2,551 & \cellcolor{green!35}$0.13^{***}$ & \cellcolor{green!35}$0.06^{*}$ & \cellcolor{green!35}$-0.08^{***}$ \\
+\midrule
+\multirow{4}{*}{\textsc{PersonalStory}} & \cellcolor{gray!20}$\geq 0.60$ (ref.) & \cellcolor{gray!20}7,726 & \cellcolor{gray!20}$0.12^{***}$ & \cellcolor{gray!20}$0.07^{***}$ & \cellcolor{gray!20}$-0.02^{}$ \\
+ & $\geq 0.55$ & 12,856 & \cellcolor{green!35}$0.13^{***}$ & \cellcolor{green!35}$0.08^{***}$ & \cellcolor{green!12}$-0.03^{**}$ \\
+ & $\geq 0.65$ & 3,497 & \cellcolor{green!35}$0.11^{***}$ & \cellcolor{green!35}$0.07^{***}$ & \cellcolor{green!35}$-0.01^{}$ \\
+ & $\geq 0.70$ & 1,111 & \cellcolor{green!35}$0.09^{***}$ & \cellcolor{green!12}$0.04^{}$ & $0.00^{}$ \\
+\midrule
+\multirow{4}{*}{\textsc{NarraBERT}} & \cellcolor{gray!20}$\geq 0.60$ (ref.) & \cellcolor{gray!20}5,085 & \cellcolor{gray!20}$0.07^{***}$ & \cellcolor{gray!20}$0.02^{}$ & \cellcolor{gray!20}$-0.07^{***}$ \\
+ & $\geq 0.55$ & 6,843 & \cellcolor{green!35}$0.06^{***}$ & \cellcolor{green!35}$0.02^{}$ & \cellcolor{green!35}$-0.08^{***}$ \\
+ & $\geq 0.65$ & 2,833 & \cellcolor{green!35}$0.05^{**}$ & \cellcolor{green!35}$0.04^{}$ & \cellcolor{green!35}$-0.07^{***}$ \\
+ & $\geq 0.70$ & 1,137 & \cellcolor{green!12}$0.03^{}$ & $-0.01^{}$ & \cellcolor{green!12}$-0.02^{}$ \\
+\bottomrule
+\end{tabular}
+\caption{Coefficients ($\beta$) for each narrativity measure across cosine similarity thresholds in the content-matched model. $^{*}p<.05$, $^{**}p<.01$, $^{***}p<.001$. Shading denotes agreement with the reference threshold, $\geq$0.60 (gray), within the same narrativity definition. Light green indicates directional (i.e., sign) agreement with reference despite divergence in statistical significance. Dark green indicates that the coefficient matches the reference in both sign and significance.}
+\label{tab:sensitivity-cosine}
+\end{table*}

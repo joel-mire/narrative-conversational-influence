@@ -1,0 +1,14 @@
+**Parent Utterance:**
+{parent_text}
+
+**Child Utterance:**
+{child_text}
+
+**Output instructions:**
+Classify the child utterance's stance relative to the parent utterance as one of: "support", "counter", or "neutral".
+
+Respond in JSON as follows:
+
+{{
+"stance": Str<"support", "counter", or "neutral">
+}}

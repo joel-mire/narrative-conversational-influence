@@ -1,0 +1,322 @@
+topic_subreddits_dict: &topic_subreddits_dict
+  Learning:
+    - explainlikeimfive
+    - changemyview
+    - Frugal
+    - LegalAdviceUK
+    - religion
+  Technology and Science:
+    - cscareerquestions
+    - techsupport
+    - hardware
+  Music:
+    - indieheads
+    - popheads
+    - kpopthoughts
+    - Metalcore
+  Entertainment:
+    - Letterboxd
+    - barstoolsports
+    - BravoRealHousewives
+    - horror
+  Hobby:
+    - MakeupAddiction
+    - bodybuilding
+    - DIY
+    - gardening
+  Food:
+    - keto
+    - doordash
+    - Baking
+  Support:
+    - relationship_advice
+    - offmychest
+    - vegan
+    - army
+    - ForeverAlone
+  Meta:
+    - AITAH
+    - tifu
+    - IAmA
+  Sports:
+    - ufc
+    - CFB
+    - running
+  Writing:
+    - writing
+    - CharacterRant
+    - nosleep
+  Culture:
+    - unpopularopinion
+    - Millennials
+    - GenX
+  Business and Organizations:
+    - financialindependence
+    - wallstreetbets
+  Politics:
+    - AskConservatives
+    - AskALiberal
+    - centrist
+  Video Games:
+    - leagueoflegends
+    - StardewValley
+    - Eldenring
+
+constructs:
+  narr:
+    metrics:
+      - storyseekerProb
+      - personalStory
+      - argusStory
+      - isFirstPerson
+  attitude:
+    metrics:
+      - stance
+  empathy:
+    metrics:
+      - empathy
+  persp:
+    metrics:
+      - integrativeComplexity
+  length:
+    metrics:
+      - length
+  ssf:
+    metrics:
+      - overall_goal_affirm_identity_self_bin
+      - overall_goal_entertain_bin
+      - overall_goal_persuade_debate_bin
+      - overall_goal_provide_emotional_support_bin
+      - overall_goal_provide_experiential_accounts_bin
+      - overall_goal_provide_info_support_bin
+      - overall_goal_request_emotional_support_bin
+      - overall_goal_request_experiential_accounts_bin
+      - overall_goal_request_info_support_bin
+  absorption:
+    metrics:
+      - emotional_intensity
+      - subjectivity
+  argus:
+    metrics:
+      - argusAgency
+      - argusEventSeq
+      - argusSurprise
+      - argusSuspense
+      - argusCuriosity
+  embeddings:
+    metrics:
+      - embedding
+  narrabert:
+    metrics:
+      - narrabertFocalization
+      - narrabertEmotion
+      - narrabertCognition
+      - narrabertChangeOfState
+      - narrabertConflict
+      - narrabertConcreteness
+      - narrabertTemporalGrounding
+      - narrabertSpatialGrounding
+      - narrabertSensory
+  event_centricity:
+    metrics:
+      - eventCentricity
+
+# Extra models that score some LLM measures alongside the main `nodes:` settings. A dataset that
+# lists a variant under `model_variants` gets its scores in `<column>__<variant>` columns (e.g.
+# stance__gpt55) next to the main ones; each model's responses are cached separately.
+model_variants:
+  gpt55:                        # GPT-5.5, for the GPT comparison table in the paper's appendix
+    model: openai/gpt-5.5
+    handler_strategy: litellm
+    nodes: [stance, integrative_complexity, empathy, is_first_person, emotional_intensity, subjectivity]
+
+# Nodes to recompute even if their columns already exist (applies to every dataset build_datasets.py runs).
+# A listed node doesn't force the nodes it depends on (list those too), and doesn't force model variants
+# (force_metrics does). Forcing an LLM node clears its cached answers for every dataset, not just this run's.
+# force_nodes:
+  # - event_centricity
+  # - is_first_person
+
+nodes:
+  embeddings:
+    targets: ["parent"]
+    model_name: "Qwen/Qwen3-Embedding-0.6B"  # was all-MiniLM-L6-v2
+    max_seq_length: 512                     # Qwen defaults to 32k; 99% of parents are < 550 tokens
+  storyseeker:
+    targets: ["parent"]
+    hf_model: "mariaantoniak/storyseeker"
+  stance:
+    targets: ["child"]
+    model: Qwen/Qwen3.5-9B
+    handler_strategy: "vllm"
+  integrative_complexity:
+    targets: ["child"]
+    model: Qwen/Qwen3.5-9B
+    handler_strategy: "vllm"
+  empathy:
+    targets: ["child"]
+    model: Qwen/Qwen3.5-9B
+    handler_strategy: "vllm"
+  is_first_person:
+    targets: ["parent"]
+    model: Qwen/Qwen3.5-9B
+    handler_strategy: "vllm"
+  length:
+    targets: ["grandparent", "parent", "child"]
+  ssf_preprocessing:
+    targets: ["parent"]
+    model: Qwen/Qwen3.5-9B
+    handler_strategy: "vllm"
+    k_ancestors: 5
+  ssf:
+    targets: ["parent"]
+  perspective_jigsaw:
+    targets: ["parent"] # ["grandparent", "parent", "child"]
+    api_key_env_var: USER_GCLOUD_API_KEY
+  emotional_intensity:
+    targets: ["parent"]
+    model: Qwen/Qwen3.5-9B
+    handler_strategy: "vllm"
+  subjectivity:
+    targets: ["parent"]
+    model: Qwen/Qwen3.5-9B
+    handler_strategy: "vllm"
+  argus:
+    targets: ["parent"]
+    batch_size: 32
+    max_length: 512
+  narrabert:
+    targets: ["parent"]
+    batch_size: 32
+    max_length: 200
+    aggregation: "max" # or "mean" (token-weighted); changing it needs force_nodes: [narrabert]
+  event_centricity:
+    targets: ["parent"]
+    model: Qwen/Qwen3.5-9B
+    handler_strategy: "vllm"
+
+dataset_defaults:
+  default_filter_pipeline: &default_filter_pipeline
+    stream_time:
+      - type: outside_date_range
+        start_date: 2022-10-01
+        end_date: 2023-03-31
+      - type: removed
+      - type: link_only
+      - type: non_english
+      - type: too_long
+    post_stream_time:
+      - type: broken_ancestry
+
+validation_dataset:
+  dataset_spec:
+    topic_subreddits_dict: *topic_subreddits_dict
+    sampling_strategy:
+      name: two_tier
+      kwargs:
+        global_unique_parents: true
+        unique_convos: true
+        stratify_on:
+          feature: integrative_complexity
+          n_bins: 5
+          value_range: [1.0, 7.0]
+        # Replays the paper's sample; remove to draw a fresh one
+        parent_ids_path: data/sampling/validation_parent_ids.csv
+    samples_per_community: 10
+    filter_pipeline: *default_filter_pipeline
+  function_constructs:
+    parent:
+      - narr
+      - narrabert
+      - length
+      - ssf
+      - absorption
+      - argus
+      - event_centricity
+    child:
+      - attitude
+      - persp
+      - empathy
+  model_variants: [gpt55]
+  force_dataset: false
+  force_metrics: false
+
+two_tier_dataset:
+  dataset_spec:
+    topic_subreddits_dict: *topic_subreddits_dict
+    sampling_strategy:
+      name: two_tier
+      kwargs:
+        global_unique_parents: true
+        unique_convos: true
+        # Replays the paper's sample; remove to draw a fresh (deterministic) one
+        parent_ids_path: data/sampling/t2_parent_ids.csv
+    samples_per_community: 5000
+    filter_pipeline: *default_filter_pipeline
+  function_constructs:
+    parent:
+      - length
+      - ssf
+      - absorption
+      - argus
+      - embeddings
+      - narr
+      - narrabert
+      - event_centricity
+    child:
+      - attitude
+      - empathy
+      - persp
+      - length
+  force_dataset: false
+  force_metrics: false
+
+# Analysis stage: read by scripts/analysis/fit_models.R, and on the Python side through src/constants.py
+# (ANALYSIS_CONFIG and the constants derived from it), so Python and R share one copy of each value.
+analysis:
+  processed_t2: data/features/processed/t2.parquet
+  # Where fit_models.R and notebooks/03_analyze.ipynb write. outputs/ holds deliverables; cache/ holds files that are
+  # safe to delete.
+  results_dir: outputs/results             # tidy model CSVs (read by 03_analyze)
+  tables_dir: outputs/tables               # .tex tables
+  figures_dir: outputs/figures             # .pdf figures
+  model_fits_dir: cache/model_fits         # fitted models, reused unless --refit
+  cosine_threshold: 0.6                    # matched pairs used in the main models
+  sensitivity_thresholds: [0.55, 0.6, 0.65, 0.7]
+  # One entry per narrativity definition: predictor -> slug for output names, story threshold (a score at or above
+  # it is a story; the is_first_person node also uses it to pick the parents it labels), and two matched-pairs files:
+  # matched across the full sample (the main models), and matched within subreddits (the pair fixed-effects check)
+  narrativity:
+    p_storyseekerProb:
+      slug: storyseekerProb
+      threshold: 0.5
+      matched_pairs: data/features/processed/matched_pairs_t2_storyseekerprob_semantic.parquet
+      matched_pairs_within_subreddit: data/features/processed/matched_pairs_t2_storyseekerprob_semantic_withinsub.parquet
+    p_argusStory:
+      slug: argus
+      threshold: 0.5
+      matched_pairs: data/features/processed/matched_pairs_t2_argus_semantic.parquet
+      matched_pairs_within_subreddit: data/features/processed/matched_pairs_t2_argus_semantic_withinsub.parquet
+    p_personalStory:
+      slug: personalStory
+      threshold: 0.5
+      matched_pairs: data/features/processed/matched_pairs_t2_personalstory_semantic.parquet
+      matched_pairs_within_subreddit: data/features/processed/matched_pairs_t2_personalstory_semantic_withinsub.parquet
+    p_narrabertOverall:
+      slug: narrabert
+      threshold: 3.0                       # midpoint of NarraBERT's 1-5 scale; the others are probabilities
+      matched_pairs: data/features/processed/matched_pairs_t2_narrabert_semantic.parquet
+      matched_pairs_within_subreddit: data/features/processed/matched_pairs_t2_narrabert_semantic_withinsub.parquet
+  outcomes: [c_stance, c_empathy, c_integrativeComplexity]
+  # Outcomes of the `participation` model: log number of direct replies, and mean reply length (log, z-scored).
+  # Outcomes only, never controls: both come after the parent.
+  participation_outcomes: [c_logReplies, c_length]
+  post_controls: [p_length, p_is_submission]   # fixed before anyone replies; reply length is post-treatment
+  intents:
+    - p_overall_goal_affirm_identity_self_bin
+    - p_overall_goal_persuade_debate_bin
+    - p_overall_goal_provide_emotional_support_bin
+    - p_overall_goal_provide_experiential_accounts_bin
+    - p_overall_goal_provide_info_support_bin
+    - p_overall_goal_request_emotional_support_bin
+  engagement_features: [p_emotional_intensity, p_argusSuspense, p_argusCuriosity, p_subjectivity]

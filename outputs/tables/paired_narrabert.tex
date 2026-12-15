@@ -1,0 +1,29 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={* p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{10}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.08em},
+hline{13}={1-4}{solid, black, 0.08em},
+column{2-4}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& c\_stance & c\_empathy & c\_integrativeComplexity \\
+p\_narrabertOverall & 0.064** & 0.026 & -0.028 \\
+& [0.026, 0.103] & [-0.031, 0.082] & [-0.066, 0.009] \\
+p\_length & 0.008 & 0.033 & -0.003 \\
+& [-0.038, 0.054] & [-0.030, 0.095] & [-0.046, 0.039] \\
+p\_is\_submission & 0.128** & -0.230*** & -0.062 \\
+& [0.036, 0.220] & [-0.355, -0.105] & [-0.146, 0.023] \\
+SD (p\_narrabertOverall subreddit) & 0.033 & 0.067 & 0.039 \\
+SD (Observations) & 1.331 & 1.801 & 1.218 \\
+Num.Obs. & 3868 & 3868 & 3868 \\
+R2 Marg. & 0.006 & 0.003 & 0.002 \\
+R2 Cond. & 0.009 & 0.010 & 0.007 \\
+\end{talltblr}
+\end{table}

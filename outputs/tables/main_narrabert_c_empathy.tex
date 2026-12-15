@@ -1,0 +1,46 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+entry=none,label=none,
+note{}={* p \num{< 0.05}, ** p \num{< 0.01}, *** p \num{< 0.001}},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{27}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.08em},
+hline{30}={1-4}{solid, black, 0.08em},
+column{2-4}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& basic & content & content\_intent \\
+(Intercept) & 0.022 & 0.210*** & 0.188** \\
+& [-0.038, 0.082] & [0.121, 0.300] & [0.066, 0.310] \\
+p\_narrabertOverall & 0.071*** & 0.021 & 0.004 \\
+& [0.045, 0.096] & [-0.023, 0.065] & [-0.043, 0.050] \\
+p\_length & 0.007 & 0.060*** & 0.070*** \\
+& [-0.002, 0.015] & [0.025, 0.096] & [0.034, 0.106] \\
+p\_is\_submission & -0.076*** & -0.205*** & -0.248*** \\
+& [-0.092, -0.059] & [-0.281, -0.129] & [-0.330, -0.167] \\
+p\_overall\_goal\_affirm\_identity\_self\_bin &  &  & -0.003 \\
+&  &  & [-0.066, 0.060] \\
+p\_overall\_goal\_persuade\_debate\_bin &  &  & -0.109* \\
+&  &  & [-0.209, -0.008] \\
+p\_overall\_goal\_provide\_emotional\_support\_bin &  &  & 0.164*** \\
+&  &  & [0.081, 0.248] \\
+p\_overall\_goal\_provide\_experiential\_accounts\_bin &  &  & 0.010 \\
+&  &  & [-0.071, 0.091] \\
+p\_overall\_goal\_provide\_info\_support\_bin &  &  & -0.025 \\
+&  &  & [-0.120, 0.070] \\
+p\_overall\_goal\_request\_emotional\_support\_bin &  &  & 0.130** \\
+&  &  & [0.041, 0.220] \\
+SD (Intercept subreddit) & 0.202 & 0.209 & 0.185 \\
+SD (p\_narrabertOverall subreddit) & 0.076 & 0.072 & 0.075 \\
+Cor (Intercept\textasciitilde{}p\_narrabertOverall subreddit) & 0.565 & -0.055 & -0.006 \\
+SD (Observations) & 1.056 & 1.285 & 1.283 \\
+SD (Intercept pair\_id) &  & 0.301 & 0.297 \\
+Num.Obs. & 98459 & 10170 & 10170 \\
+R2 Marg. & 0.004 & 0.003 & 0.008 \\
+R2 Cond. & 0.043 & 0.086 & 0.087 \\
+\end{talltblr}
+\end{table}
